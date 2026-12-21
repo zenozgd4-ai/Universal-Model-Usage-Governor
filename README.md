@@ -1,10 +1,12 @@
 # Universal Model Usage Governor
 
-Model-agnostic policies and tooling for efficient, rate-limit-aware AI model usage.
+Model-agnostic policies and tooling for efficient, rate-limit-aware AI model usage — and for reporting honestly what could not be verified.
 
-Universal Model Usage Governor (UMUG) helps AI agents, coding agents, automation systems, and developers use model capacity efficiently and responsibly: fewer unnecessary calls, conservative pacing, explicit token and cost budgets, safe retry and recovery, and checkpoints that preserve progress across long-running work.
+The failures that hurt trust most are not the loud ones. A rate limit announces itself; a quiet omission does not. A run can look complete because the unverified parts simply never made it into the report, and you build on it believing it is solid ground. Universal Model Usage Governor (UMUG) treats the execution report as a first-class output: unknowns stay marked `unknown` instead of being silently dropped or replaced with an invented number, so you can retry just that slice, ask a human, or accept the gap with your eyes open.
 
-**Core principle:** use the smallest amount of model/API capacity reasonably necessary to complete a task reliably, while staying within verified provider limits and user-defined budgets.
+The same honesty applies to limits. When a provider limit is unknown, UMUG defaults to concurrency 1 and a conservative starter policy rather than optimism — slower, but it does not hammer a provider and then report partial work as done. Around that core, UMUG helps AI agents, coding agents, automation systems, and developers use model capacity efficiently and responsibly: fewer unnecessary calls, conservative pacing, explicit token and cost budgets, safe retry and recovery, and checkpoints that preserve progress across long-running work.
+
+**Core principle:** use the smallest amount of model/API capacity reasonably necessary to complete a task reliably, while staying within verified provider limits and user-defined budgets — and report plainly what remains unknown.
 
 ## Founding principle
 
@@ -23,8 +25,9 @@ Version 0.1.0 is the first public-ready release of the V1 Skill package (see `CH
 
 ## What V1 provides
 
-- Provider-aware usage policies with evidence classification for every limit
-- Conservative request pacing and concurrency defaults
+- An execution-report format that marks unknowns as `unknown`, with evidence classification for every limit and metric
+- Provider-aware usage policies built on verified limits, never invented numbers
+- Conservative request pacing and concurrency defaults (concurrency 1 when limits are unknown)
 - Token/context budgeting practices
 - Retry, backoff, and stop rules
 - Task planning, batching, and checkpoint practices
