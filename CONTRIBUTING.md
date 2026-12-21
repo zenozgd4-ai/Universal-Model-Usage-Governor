@@ -2,6 +2,16 @@
 
 Thank you for helping make AI model usage more efficient, predictable, transparent, and safe.
 
+## Founding principle
+
+> "Free for everyone, provider-neutral, community-driven."
+
+Contributions must preserve this principle:
+
+- Keep the core provider-neutral. UMUG is not tied to NVIDIA, OpenAI, or any single provider; provider-specific behavior belongs in optional, documented profiles or adapters.
+- Do not add features that bypass free-tier or any other usage limits. Quota evasion, account rotation or sharing to evade limits, and hiding usage from providers are out of scope and will not be merged.
+- Help developers make the most of permitted resources, transparently and safely, for the whole AI-agent developer community.
+
 ## Rules
 
 - Every numeric provider limit must have an authoritative source and verification date, or be explicitly labeled as observed or estimated. Unknown limits stay unknown.
