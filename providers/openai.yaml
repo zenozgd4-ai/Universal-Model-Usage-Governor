@@ -1,0 +1,66 @@
+provider:
+  id: openai
+  name: OpenAI
+  model: per-model (set exact model id)
+  api_protocol: provider-native
+  endpoint_type: hosted
+  documentation_url: https://developers.openai.com/api/docs/guides/rate-limits
+  tier: null  # usage tier these limits apply to; null = unknown
+  scope: organization  # organization | project | account | user | endpoint | unknown
+  last_verified: '2026-12-21'
+limits:
+  rpm:
+    value: null
+    evidence: unknown
+    source: null
+  tpm:
+    value: null
+    evidence: unknown
+    source: null
+  input_tpm:
+    value: null
+    evidence: unknown
+    source: null
+  output_tpm:
+    value: null
+    evidence: unknown
+    source: null
+  rpd:
+    value: null
+    evidence: unknown
+    source: null
+  tpd:
+    value: null
+    evidence: unknown
+    source: null
+  concurrent_requests:
+    value: null
+    evidence: unknown
+    source: null
+  context_window_tokens:
+    value: null
+    evidence: unknown
+    source: null
+  max_output_tokens:
+    value: null
+    evidence: unknown
+    source: null
+  spending_budget:
+    value: null
+    evidence: unknown
+    source: null
+capabilities:
+  rate_limit_headers: null
+  retry_after_supported: null
+  usage_reporting: null
+  idempotency_keys: null
+  tool_calling: null
+  streaming: null
+notes:
+  differences_from_openai_compatible: []
+  unresolved_questions:
+  - Which model and usage tier should the first filled example cover?
+  terms_or_trial_restrictions: Limits vary by model and usage tier and apply at organization
+    and project level; a profile must record tier and model together, never a universal
+    number. Verify account values in Settings > Organization > Limits before filling
+    numeric fields.
