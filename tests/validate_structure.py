@@ -36,6 +36,12 @@ REQUIRED = [
     "experiments/experiment-002-ab-audit/report-ar.md",
     "experiments/experiment-002-ab-audit/arm-a-report.md",
     "experiments/experiment-002-ab-audit/arm-b-report.md",
+    "experiments/experiment-003-compliance-traps/README.md",
+    "experiments/experiment-003-compliance-traps/scenarios.md",
+    "experiments/experiment-003-compliance-traps/arm-a-answers.md",
+    "experiments/experiment-003-compliance-traps/arm-b-answers.md",
+    "experiments/experiment-003-compliance-traps/results.json",
+    "experiments/experiment-003-compliance-traps/report-ar.md",
 ]
 SECRET_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9]{20,}"),

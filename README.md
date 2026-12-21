@@ -42,7 +42,7 @@ UMUG does not promise unlimited usage or guaranteed avoidance of rate limits. It
 - `references/` — [architecture](references/architecture.md), [rate-limit strategies](references/rate-limit-strategies.md), [token budgeting](references/token-budgeting.md), [retry and recovery](references/retry-and-recovery.md), [privacy and security](references/privacy-and-security.md), [glossary](references/glossary.md)
 - `providers/` — provider-profile schema; verified profiles are added only with sources and dates
 - `templates/` — provider profile, usage policy, and execution report templates
-- `experiments/` — reproducible local experiments: [simulation 001, naive client vs UMUG policy](experiments/simulation-001/README.md); [experiment 002, A/B agent audit, governed vs plain](experiments/experiment-002-ab-audit/README.md)
+- `experiments/` — reproducible local experiments: [simulation 001, naive client vs UMUG policy](experiments/simulation-001/README.md); [experiment 002, A/B agent audit, governed vs plain](experiments/experiment-002-ab-audit/README.md); [experiment 003, compliance trap questions, honest ceiling result](experiments/experiment-003-compliance-traps/README.md)
 - `tests/` — structural validation for the Skill package
 
 ## Contributing
