@@ -1,0 +1,148 @@
+{
+  "parameters": {
+    "n_tasks": 30,
+    "runs_per_arm": 3,
+    "limit_requests": 10,
+    "window_seconds": 5.0,
+    "safety_factor": 0.5,
+    "umug_pacing_seconds": 1.0,
+    "naive_retry_delay_s": 0.5,
+    "naive_max_attempts": 60,
+    "umug_max_attempts": 6,
+    "quota_counts": "accepted requests only (modelling assumption)"
+  },
+  "arm_a_naive": [
+    {
+      "requests_sent": 330,
+      "http_429": 300,
+      "retries": 300,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 10.106,
+      "peak_requests_per_window": 210
+    },
+    {
+      "requests_sent": 330,
+      "http_429": 300,
+      "retries": 300,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 10.114,
+      "peak_requests_per_window": 210
+    },
+    {
+      "requests_sent": 330,
+      "http_429": 300,
+      "retries": 300,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 10.1,
+      "peak_requests_per_window": 210
+    }
+  ],
+  "arm_b_umug": [
+    {
+      "requests_sent": 30,
+      "http_429": 0,
+      "retries": 0,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 29.005,
+      "peak_requests_per_window": 5
+    },
+    {
+      "requests_sent": 30,
+      "http_429": 0,
+      "retries": 0,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 29.005,
+      "peak_requests_per_window": 5
+    },
+    {
+      "requests_sent": 30,
+      "http_429": 0,
+      "retries": 0,
+      "successes": 30,
+      "failures": 0,
+      "wall_time_s": 29.006,
+      "peak_requests_per_window": 5
+    }
+  ],
+  "summary": {
+    "arm_a_naive": {
+      "requests_sent": {
+        "mean": 330,
+        "min": 330,
+        "max": 330
+      },
+      "http_429": {
+        "mean": 300,
+        "min": 300,
+        "max": 300
+      },
+      "retries": {
+        "mean": 300,
+        "min": 300,
+        "max": 300
+      },
+      "successes": {
+        "mean": 30,
+        "min": 30,
+        "max": 30
+      },
+      "failures": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "wall_time_s": {
+        "mean": 10.11,
+        "min": 10.1,
+        "max": 10.114
+      },
+      "peak_requests_per_window": {
+        "mean": 210,
+        "min": 210,
+        "max": 210
+      }
+    },
+    "arm_b_umug": {
+      "requests_sent": {
+        "mean": 30,
+        "min": 30,
+        "max": 30
+      },
+      "http_429": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "retries": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "successes": {
+        "mean": 30,
+        "min": 30,
+        "max": 30
+      },
+      "failures": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "wall_time_s": {
+        "mean": 29.01,
+        "min": 29.005,
+        "max": 29.006
+      },
+      "peak_requests_per_window": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      }
+    }
+  }
+}
