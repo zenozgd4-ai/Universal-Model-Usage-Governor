@@ -1,0 +1,10 @@
+{
+  "experiment": "umug-experiment-002",
+  "date": "2026-12-21",
+  "task": "Audit fixture/ (15 synthetic files) for defects, ordered findings with evidence",
+  "evidence_classification": "agent-reported counts; n=1 per arm; no token visibility",
+  "arm_a_plain": {"files_read_entries":15,"unique_files_read":14,"duplicate_reads":0,"searches_run":5,"tool_calls":{"muse.read":15,"muse.exec":3,"total":18},"findings_count":17,"runtime_verified_findings":0,"execution_report":false},
+  "arm_b_umug": {"files_read_entries":20,"unique_files_read":15,"duplicate_reads":4,"duplicate_note":"4 re-reads via import during one batched runtime verification","searches_run":2,"tool_calls":{"muse.read":1,"muse.exec":3,"total":4},"findings_count":17,"runtime_verified_findings":3,"execution_report":true},
+  "findings_overlap": "16 of 17 substantially same; A separately flagged hardcoded db path vs DATABASE_URL, B instead flagged .gitignore missing shop.db/.env",
+  "limitations": ["n=1 per arm","agent-reported counts, not independently measured","same underlying model family","order effects possible (A ran first)","no token/cost visibility","small synthetic fixture, batching advantage may not generalize"]
+}
