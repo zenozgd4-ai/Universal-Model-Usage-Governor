@@ -26,6 +26,11 @@ REQUIRED = [
     "templates/provider-profile.yaml",
     "templates/usage-policy.yaml",
     "templates/execution-report.md",
+    "experiments/simulation-001/README.md",
+    "experiments/simulation-001/mock_server.py",
+    "experiments/simulation-001/run_experiment.py",
+    "experiments/simulation-001/results.json",
+    "experiments/simulation-001/report-ar.md",
 ]
 SECRET_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
