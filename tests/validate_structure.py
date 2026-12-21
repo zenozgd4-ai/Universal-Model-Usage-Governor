@@ -95,4 +95,43 @@ for path in ROOT.rglob("*"):
             if pattern.search(text):
                 fail(f"possible secret in {path.relative_to(ROOT)}")
 
-print(f"OK: {len(REQUIRED)} required files, frontmatter, schema evidence enum, policy defaults, no secret patterns")
+# Schema must keep tier/scope and separate input/output TPM (optional fields,
+# so profiles written before they existed still validate).
+provider_props = schema["properties"]["provider"]["properties"]
+for field in ("tier", "scope"):
+    if field not in provider_props:
+        fail(f"schema provider missing optional field: {field}")
+limit_props = schema["properties"]["limits"]["properties"]
+for field in ("input_tpm", "output_tpm"):
+    if field not in limit_props:
+        fail(f"schema limits missing optional field: {field}")
+
+# The template and every provider profile must validate against the schema.
+# Full validation when PyYAML + jsonschema are installed; otherwise fall back
+# to the core evidence rules so the check still runs with stdlib only.
+profile_paths = [ROOT / "templates/provider-profile.yaml"] + sorted(
+    p for p in (ROOT / "providers").glob("*.yaml")
+)
+try:
+    import yaml
+    from jsonschema import Draft202012Validator
+
+    validator = Draft202012Validator(schema)
+    for path in profile_paths:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        errors = sorted(validator.iter_errors(data), key=lambda e: list(e.path))
+        if errors:
+            fail(f"{path.relative_to(ROOT)} fails schema: {errors[0].message}")
+    profile_check = f"{len(profile_paths)} profiles validated against schema"
+except ImportError:
+    for path in profile_paths:
+        text = path.read_text(encoding="utf-8")
+        if "value: unknown" in text or "source: unknown" in text:
+            fail(f"{path.relative_to(ROOT)} uses textual unknown; use null")
+        for match in re.finditer(r"value:\s*([0-9][0-9_.]*)", text):
+            fail(f"{path.relative_to(ROOT)} has numeric limit {match.group(1)}; "
+                 "install PyYAML+jsonschema to validate sourced numbers")
+    profile_check = f"{len(profile_paths)} profiles passed stdlib evidence checks"
+
+print(f"OK: {len(REQUIRED)} required files, frontmatter, schema evidence enum, "
+      f"policy defaults, {profile_check}, no secret patterns")

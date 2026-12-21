@@ -1,37 +1,46 @@
 # Provider profile template.
 # Every numeric limit needs an authoritative source and verification date,
-# or an explicit observed/estimated label. Unknown stays unknown.
+# or an explicit observed/estimated label. Unknown stays unknown: use
+# value: null with evidence: unknown (never the string "unknown" as a value).
+# A limit is only meaningful with its model, usage tier and scope.
 provider:
-  id: unknown
-  name: unknown
-  model: unknown
-  api_protocol: unknown        # e.g. openai-compatible, provider-native, local
-  endpoint_type: unknown       # hosted, self-hosted, local, trial
-  documentation_url: unknown
-  last_verified: unknown       # ISO date, e.g. 2026-12-20
+  id: replace-me            # stable lowercase id, e.g. openai
+  name: Replace Me
+  model: replace-me         # exact model id these limits apply to
+  api_protocol: replace-me  # e.g. openai-compatible, provider-native, local
+  endpoint_type: unknown    # hosted | self-hosted | local | trial | unknown
+  tier: null                # usage tier label, or null if unknown
+  scope: unknown            # organization | project | account | user | endpoint | unknown
+  documentation_url: null   # official docs URL, or null until verified
+  last_verified: null       # ISO date, e.g. 2026-12-21
 
 limits:
-  rpm: { value: unknown, evidence: unknown, source: unknown }
-  tpm: { value: unknown, evidence: unknown, source: unknown }
-  rpd: { value: unknown, evidence: unknown, source: unknown }
-  tpd: { value: unknown, evidence: unknown, source: unknown }
-  concurrent_requests: { value: unknown, evidence: unknown, source: unknown }
-  context_window_tokens: { value: unknown, evidence: unknown, source: unknown }
-  max_output_tokens: { value: unknown, evidence: unknown, source: unknown }
-  spending_budget: { value: unknown, evidence: unknown, source: unknown }
+  rpm: { value: null, evidence: unknown, source: null }
+  tpm: { value: null, evidence: unknown, source: null }
+  # Use input_tpm/output_tpm when the provider limits them separately;
+  # do not merge separate input/output limits into tpm silently.
+  input_tpm: { value: null, evidence: unknown, source: null }
+  output_tpm: { value: null, evidence: unknown, source: null }
+  rpd: { value: null, evidence: unknown, source: null }
+  tpd: { value: null, evidence: unknown, source: null }
+  concurrent_requests: { value: null, evidence: unknown, source: null }
+  context_window_tokens: { value: null, evidence: unknown, source: null }
+  max_output_tokens: { value: null, evidence: unknown, source: null }
+  spending_budget: { value: null, evidence: unknown, source: null }
 
 # evidence: documented | account_observed | runtime_observed |
 #           user_configured | estimated | unknown
+# A numeric value requires evidence other than unknown and a source.
 
 capabilities:
-  rate_limit_headers: unknown
-  retry_after_supported: unknown
-  usage_reporting: unknown
-  idempotency_keys: unknown
-  tool_calling: unknown
-  streaming: unknown
+  rate_limit_headers: null
+  retry_after_supported: null
+  usage_reporting: null
+  idempotency_keys: null
+  tool_calling: null
+  streaming: null
 
 notes:
   differences_from_openai_compatible: []
   unresolved_questions: []
-  terms_or_trial_restrictions: unknown
+  terms_or_trial_restrictions: null

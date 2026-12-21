@@ -1,0 +1,67 @@
+provider:
+  id: nvidia-nim
+  name: NVIDIA NIM
+  model: per-model (set exact model id)
+  api_protocol: openai-compatible
+  endpoint_type: hosted
+  documentation_url: https://docs.api.nvidia.com/nim/reference/llm-apis
+  tier: null  # usage tier these limits apply to; null = unknown
+  scope: unknown  # organization | project | account | user | endpoint | unknown
+  last_verified: '2026-12-21'
+limits:
+  rpm:
+    value: null
+    evidence: unknown
+    source: null
+  tpm:
+    value: null
+    evidence: unknown
+    source: null
+  input_tpm:
+    value: null
+    evidence: unknown
+    source: null
+  output_tpm:
+    value: null
+    evidence: unknown
+    source: null
+  rpd:
+    value: null
+    evidence: unknown
+    source: null
+  tpd:
+    value: null
+    evidence: unknown
+    source: null
+  concurrent_requests:
+    value: null
+    evidence: unknown
+    source: null
+  context_window_tokens:
+    value: null
+    evidence: unknown
+    source: null
+  max_output_tokens:
+    value: null
+    evidence: unknown
+    source: null
+  spending_budget:
+    value: null
+    evidence: unknown
+    source: null
+capabilities:
+  rate_limit_headers: null
+  retry_after_supported: null
+  usage_reporting: null
+  idempotency_keys: null
+  tool_calling: null
+  streaming: null
+notes:
+  differences_from_openai_compatible: []
+  unresolved_questions:
+  - Hosted preview or self-hosted first?
+  - Where does NVIDIA publish hosted rate limits, if anywhere public?
+  terms_or_trial_restrictions: Hosted preview endpoints and self-hosted NIM containers
+    are different endpoint types with different limits; a profile must state which
+    one it describes. No numeric hosted limit was verified from official documentation
+    in this pass, so all numeric fields stay unknown.

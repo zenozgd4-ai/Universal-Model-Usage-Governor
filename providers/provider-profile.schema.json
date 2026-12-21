@@ -1,1 +1,286 @@
-{"$defs":{"limit":{"additionalProperties":false,"allOf":[{"if":{"properties":{"value":{"type":"number"}},"required":["value"]},"then":{"properties":{"evidence":{"not":{"const":"unknown"}},"source":{"minLength":1,"type":"string"}}}},{"if":{"properties":{"evidence":{"const":"unknown"}},"required":["evidence"]},"then":{"properties":{"value":{"type":"null"}}}}],"properties":{"evidence":{"enum":["documented","account_observed","runtime_observed","user_configured","estimated","unknown"]},"source":{"type":["string","null"]},"value":{"exclusiveMinimum":0,"type":["number","null"]}},"required":["value","evidence","source"],"type":"object"}},"$id":"https://example.invalid/umug/provider-profile.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"Evidence-classified provider limits. A numeric limit requires a source; unknown limits use value null with evidence unknown.","properties":{"capabilities":{"additionalProperties":false,"properties":{"idempotency_keys":{"type":["boolean","null"]},"rate_limit_headers":{"type":["boolean","null"]},"retry_after_supported":{"type":["boolean","null"]},"streaming":{"type":["boolean","null"]},"tool_calling":{"type":["boolean","null"]},"usage_reporting":{"type":["boolean","null"]}},"type":"object"},"limits":{"additionalProperties":false,"properties":{"concurrent_requests":{"$ref":"#/$defs/limit"},"context_window_tokens":{"$ref":"#/$defs/limit"},"max_output_tokens":{"$ref":"#/$defs/limit"},"rpd":{"$ref":"#/$defs/limit"},"rpm":{"$ref":"#/$defs/limit"},"spending_budget":{"$ref":"#/$defs/limit"},"tpd":{"$ref":"#/$defs/limit"},"tpm":{"$ref":"#/$defs/limit"}},"required":["rpm","tpm","rpd","tpd","concurrent_requests","context_window_tokens","max_output_tokens"],"type":"object"},"notes":{"additionalProperties":false,"properties":{"differences_from_openai_compatible":{"items":{"type":"string"},"type":"array"},"terms_or_trial_restrictions":{"type":["string","null"]},"unresolved_questions":{"items":{"type":"string"},"type":"array"}},"type":"object"},"provider":{"additionalProperties":false,"properties":{"api_protocol":{"minLength":1,"type":"string"},"documentation_url":{"type":["string","null"]},"endpoint_type":{"enum":["hosted","self-hosted","local","trial","unknown"]},"id":{"minLength":1,"type":"string"},"last_verified":{"pattern":"^\\d{4}-\\d{2}-\\d{2}$","type":["string","null"]},"model":{"minLength":1,"type":"string"},"name":{"minLength":1,"type":"string"}},"required":["id","name","model","api_protocol","endpoint_type","documentation_url","last_verified"],"type":"object"}},"required":["provider","limits","capabilities"],"title":"UMUG Provider Profile","type":"object"}
+{
+  "$defs": {
+    "limit": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "not": {
+                  "const": "unknown"
+                }
+              },
+              "source": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "evidence"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "account_observed",
+            "runtime_observed",
+            "user_configured",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "exclusiveMinimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "source"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/umug/provider-profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Evidence-classified provider limits. A numeric limit requires a source; unknown limits use value null with evidence unknown. Limits are only meaningful with their model, usage tier and application scope.",
+  "properties": {
+    "capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "idempotency_keys": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "rate_limit_headers": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "retry_after_supported": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "streaming": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool_calling": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "usage_reporting": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrent_requests": {
+          "$ref": "#/$defs/limit"
+        },
+        "context_window_tokens": {
+          "$ref": "#/$defs/limit"
+        },
+        "max_output_tokens": {
+          "$ref": "#/$defs/limit"
+        },
+        "rpd": {
+          "$ref": "#/$defs/limit"
+        },
+        "rpm": {
+          "$ref": "#/$defs/limit"
+        },
+        "spending_budget": {
+          "$ref": "#/$defs/limit"
+        },
+        "tpd": {
+          "$ref": "#/$defs/limit"
+        },
+        "tpm": {
+          "$ref": "#/$defs/limit"
+        },
+        "input_tpm": {
+          "$ref": "#/$defs/limit",
+          "description": "Input tokens per minute, when the provider limits input and output separately."
+        },
+        "output_tpm": {
+          "$ref": "#/$defs/limit",
+          "description": "Output tokens per minute, when the provider limits input and output separately."
+        }
+      },
+      "required": [
+        "rpm",
+        "tpm",
+        "rpd",
+        "tpd",
+        "concurrent_requests",
+        "context_window_tokens",
+        "max_output_tokens"
+      ],
+      "type": "object"
+    },
+    "notes": {
+      "additionalProperties": false,
+      "properties": {
+        "differences_from_openai_compatible": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "terms_or_trial_restrictions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolved_questions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "provider": {
+      "additionalProperties": false,
+      "properties": {
+        "api_protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "documentation_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endpoint_type": {
+          "enum": [
+            "hosted",
+            "self-hosted",
+            "local",
+            "trial",
+            "unknown"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "last_verified": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provider usage tier the limits apply to (provider-specific label), or null if unknown/not applicable."
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "organization",
+            "project",
+            "account",
+            "user",
+            "endpoint",
+            "unknown",
+            null
+          ],
+          "description": "Level at which the limits are enforced."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "model",
+        "api_protocol",
+        "endpoint_type",
+        "documentation_url",
+        "last_verified"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "provider",
+    "limits",
+    "capabilities"
+  ],
+  "title": "UMUG Provider Profile",
+  "type": "object"
+}
