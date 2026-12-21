@@ -1,5 +1,6 @@
 ---
 name: universal-model-usage-governor
+version: 0.1.0
 description: Use when planning or executing work that calls AI models or provider APIs, especially long-running, multi-agent, rate-limited, token-budgeted, or cost-sensitive workflows. Applies provider-aware pacing, evidence-based limits, token budgeting, safe retry, checkpointing, and usage reporting without inventing provider limits or switching providers silently.
 ---
 
