@@ -6,6 +6,15 @@ Universal Model Usage Governor (UMUG) helps AI agents, coding agents, automation
 
 **Core principle:** use the smallest amount of model/API capacity reasonably necessary to complete a task reliably, while staying within verified provider limits and user-defined budgets.
 
+## Founding principle
+
+> "Free for everyone, provider-neutral, community-driven."
+
+- UMUG is not tied to NVIDIA, OpenAI, or any single provider. Providers appear only as optional, documented profiles; the core stays vendor-neutral.
+- UMUG is not a tool to bypass free-tier or any other usage limits: no quota evasion, no account rotation or sharing to evade limits, and no hiding usage from providers.
+- UMUG is a standard and tooling that help developers make the most of the resources they are permitted to use, transparently and safely: fewer duplicate calls, smaller context, respectful retry and backoff, and checkpoints that avoid repeated work.
+- UMUG is open source for the whole AI-agent developer community, regardless of provider, model, budget, or agent platform.
+
 ## Status
 
 V1 is a behavioral Skill: reusable guidance an agent follows. It is not a runtime controller and cannot control hidden platform-internal calls or requests made outside its visibility. A V2 runtime Gateway that enforces policy for requests passing through it is a later, separate layer.
