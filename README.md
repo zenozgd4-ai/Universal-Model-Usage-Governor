@@ -2,4 +2,42 @@
 
 Model-agnostic policies and tooling for efficient, rate-limit-aware AI model usage.
 
-Initial commit; V1 scaffold in review.
+Universal Model Usage Governor (UMUG) helps AI agents, coding agents, automation systems, and developers use model capacity efficiently and responsibly: fewer unnecessary calls, conservative pacing, explicit token and cost budgets, safe retry and recovery, and checkpoints that preserve progress across long-running work.
+
+**Core principle:** use the smallest amount of model/API capacity reasonably necessary to complete a task reliably, while staying within verified provider limits and user-defined budgets.
+
+## Status
+
+V1 is a behavioral Skill: reusable guidance an agent follows. It is not a runtime controller and cannot control hidden platform-internal calls or requests made outside its visibility. A V2 runtime Gateway that enforces policy for requests passing through it is a later, separate layer.
+
+This repository is under initial development. No provider compatibility or numeric provider limit is claimed until it is verified against an authoritative source with a verification date.
+
+## What V1 provides
+
+- Provider-aware usage policies with evidence classification for every limit
+- Conservative request pacing and concurrency defaults
+- Token/context budgeting practices
+- Retry, backoff, and stop rules
+- Task planning, batching, and checkpoint practices
+- Security and privacy rules
+- Provider-profile, usage-policy, and execution-report templates
+
+## Honest scope
+
+UMUG does not promise unlimited usage or guaranteed avoidance of rate limits. It is not a quota-evasion tool: it helps users operate within legitimate provider limits and terms more efficiently. Automatic provider/model fallback is disabled by default and requires explicit user approval.
+
+## Repository layout
+
+- `SKILL.md` — concise, portable Skill instructions
+- `references/` — architecture and operating guidance
+- `providers/` — provider-profile schema; verified profiles are added only with sources and dates
+- `templates/` — provider profile, usage policy, and execution report templates
+- `tests/` — structural validation for the Skill package
+
+## Contributing
+
+See `CONTRIBUTING.md`. Every numeric provider limit must cite an authoritative source and verification date, or be explicitly labeled as observed or estimated. Never submit API keys or private usage data.
+
+## License
+
+Apache License 2.0. See `LICENSE`.
