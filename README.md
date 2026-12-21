@@ -38,7 +38,8 @@ UMUG does not promise unlimited usage or guaranteed avoidance of rate limits. It
 ## Repository layout
 
 - `SKILL.md` — concise, portable Skill instructions
-- `references/` — architecture and operating guidance
+- `examples/` — provider-neutral workflow examples: [coding agent](examples/coding-agent-workflow.md), [repository audit](examples/repository-audit.md), [long-running task](examples/long-running-task.md), [research](examples/research-workflow.md)
+- `references/` — [architecture](references/architecture.md), [rate-limit strategies](references/rate-limit-strategies.md), [token budgeting](references/token-budgeting.md), [retry and recovery](references/retry-and-recovery.md), [privacy and security](references/privacy-and-security.md), [glossary](references/glossary.md)
 - `providers/` — provider-profile schema; verified profiles are added only with sources and dates
 - `templates/` — provider profile, usage policy, and execution report templates
 - `tests/` — structural validation for the Skill package
