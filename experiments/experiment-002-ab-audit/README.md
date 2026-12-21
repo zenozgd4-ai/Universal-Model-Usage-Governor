@@ -32,3 +32,17 @@ n=1 per arm; agent-reported counts; same underlying model; order effects (A firs
 
 ## Reproduce
 Give two fresh agents the task text in arm-a-report.md / arm-b-report.md against `fixture/` and compare structured self-reports. Raw data: results.json.
+
+## Repetition: 5 runs per arm (corrects the n=1 result)
+
+Repeated 2026-12-21, same fixture/task/instructions, 5 independent runs per arm. Full data in [repetition-5-runs/](repetition-5-runs/README.md).
+
+| Metric (mean/median/range) | A plain | B UMUG |
+|---|---:|---:|
+| Tool calls | 6.2 / 4 / 2–17 | 3.2 / 3 / 3–4 |
+| Findings | 17.2 / 17 / 15–19 | 15.0 / 15 / 12–18 |
+| Duplicate reads (mean) | 3.2 | 8.0 |
+| Runtime-verified findings (mean) | 0 | 5.6 |
+| Execution report w/ unknowns | 0/5 | 5/5 |
+
+The original n=1 gap (18 vs 4 tool calls) was partly misleading: the plain arm usually batches too (median 4; one 17-call outlier). UMUG's observed value is consistency — 3–4 calls every run, runtime verification and an unknowns report every time — at the cost of more duplicate reads (verification imports) and somewhat fewer findings (grouping). n=5, agent-reported counts, same model family, no token visibility; descriptive only, no significance or token-savings claim.
