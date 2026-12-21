@@ -1,0 +1,56 @@
+# Illustrative, versioned usage-policy schema.
+# Values here are operating policy, never provider-limit declarations.
+# Unsupported fields must not be silently ignored by an implementation.
+schema_version: 1
+governor:
+  mode: adaptive
+  safety_factor: 0.50
+  unknown_limit_mode: conservative
+
+  concurrency:
+    default: 1
+    allow_parallel: false
+    max_in_flight: 1
+
+  limits:
+    rpm: auto
+    tpm: auto
+    rpd: auto
+    tpd: auto
+    concurrent_requests: auto
+    spending_budget: user_configured
+
+  token_budget:
+    input_estimation: provider_aware
+    reserve_for_output: true
+    output_budget: adaptive
+    reuse_unchanged_context: true
+
+  retry:
+    respect_retry_after: true
+    strategy: exponential_backoff_with_jitter
+    max_attempts: 5
+    stop_on_auth_error: true
+    stop_on_quota_exhaustion: true
+
+  task_optimization:
+    classify_complexity: true
+    avoid_duplicate_inspection: true
+    checkpoint_long_tasks: true
+    subagents: disabled_by_default
+    parallel_model_calls: disabled_by_default
+
+  fallback:
+    enabled: false
+    require_approval: true
+
+  security:
+    redact_secrets: true
+    log_credentials: false
+    log_prompt_content: false
+    telemetry: opt_in
+
+  reporting:
+    track_usage: true
+    report_at_checkpoints: true
+    distinguish_estimates_from_actuals: true

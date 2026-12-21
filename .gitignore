@@ -1,0 +1,15 @@
+# Secrets and local environment — never commit credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Local tooling and caches
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
